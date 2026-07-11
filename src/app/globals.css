@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-beige: #f3ece4;
+  --bg-dark: #0f1011;
+  --bg-rose: #9d868f;
+  --text-dark: #121314;
+  --text-light: #f8fafc;
+  --border-light: rgba(18, 19, 20, 0.08);
+  --border-dark: rgba(248, 252, 255, 0.08);
+  
+  --background: var(--bg-beige);
+  --foreground: var(--text-dark);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-beige);
+}
+::-webkit-scrollbar-thumb {
+  background: #c7bcae;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a89d90;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-sans);
+}
+
+/* Serif alternate text styled like Romie font */
+.font-romie {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Large Editorial Layout elements */
+.editorial-grid {
+  position: relative;
+}
+
+.editorial-grid::before {
+  content: '';
+  position: absolute;
+  left: 5%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--border-light);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.editorial-grid::after {
+  content: '';
+  position: absolute;
+  right: 5%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--border-light);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Horizontal Dividing Rules */
+.dividing-row {
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Letter Jump Animation on Hover */
+.letter-jump-link span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.letter-jump-link:hover span {
+  animation: letter-jump 0.3s ease;
+}
+
+@keyframes letter-jump {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Custom CSS for overlapping structures */
+.offset-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.offset-card-left {
+  grid-column: 1 / span 5;
+}
+
+.offset-card-right {
+  grid-column: 7 / span 6;
+}
+
+/* Image reveal effects */
+.hover-reveal-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-reveal-image {
+  transform: scale(1.1);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-reveal-container:hover .hover-reveal-image {
+  transform: scale(1);
+}
+
+/* Theme modifier utility helpers */
+.theme-dark {
+  --background: var(--bg-dark);
+  --foreground: var(--text-light);
+  --border-light: var(--border-dark);
+}
+
+.theme-rose {
+  --background: var(--bg-rose);
+  --foreground: var(--text-light);
+  --border-light: rgba(255, 255, 255, 0.12);
+}
+
+.theme-beige {
+  --background: var(--bg-beige);
+  --foreground: var(--text-dark);
+  --border-light: rgba(18, 19, 20, 0.08);
+}
