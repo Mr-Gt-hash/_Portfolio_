@@ -152,6 +152,22 @@ export default function About() {
           })}
         </div>
       </section>
+
+      {/* 4. CERTIFICATIONS */}
+      <section className="mt-24 pt-16 border-t border-[var(--border-light)] text-left">
+        <h2 className="font-mono text-xs font-bold tracking-widest text-secondary uppercase mb-3">Credentials</h2>
+        <p className="text-2xl font-bold tracking-tight font-display text-[var(--foreground)] sm:text-3xl mb-8">Certifications</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {portfolioConfig.certifications.map((cert) => (
+            <div
+              key={cert}
+              className="border border-[var(--border-light)] rounded-xl px-5 py-4 bg-slate-900/5 text-xs font-semibold text-[var(--foreground)]"
+            >
+              {cert}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

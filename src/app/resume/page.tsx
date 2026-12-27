@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Printer, Mail } from "lucide-react";
 
 export default function Resume() {
-  const { personal, skills, timeline, projects } = portfolioConfig;
+  const { personal, skills, certifications, timeline, projects } = portfolioConfig;
   const workExperience = timeline.filter((item) => item.type === "work");
   const education = timeline.filter((item) => item.type === "education");
   const featuredProjects = projects.filter((p) => p.featured);
@@ -61,9 +61,10 @@ export default function Resume() {
             <p className="flex items-center md:justify-end gap-1.5 font-mono text-[10px]">
               <LinkedinIcon className="h-3.5 w-3.5" />
               <a href={personal.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                linkedin.com/in/gaurav-thakur-94b8a3355
+                linkedin.com/in/heyiamgt
               </a>
             </p>
+            <p className="font-mono text-[10px] text-slate-500">{personal.location}</p>
           </div>
         </header>
 
@@ -139,6 +140,18 @@ export default function Resume() {
                   <span className="text-[10px] font-mono text-slate-500">{edu.year}</span>
                 </div>
               ))}
+            </section>
+
+            {/* Certifications */}
+            <section className="flex flex-col gap-3">
+              <h3 className="text-xs font-bold tracking-widest text-[var(--foreground)] uppercase border-b border-[var(--border-light)] pb-1.5 font-display print:text-black">
+                Certifications
+              </h3>
+              <ul className="space-y-1.5 text-[11px] text-slate-600 print:text-slate-800">
+                {certifications.map((cert) => (
+                  <li key={cert}>• {cert}</li>
+                ))}
+              </ul>
             </section>
           </div>
         </div>

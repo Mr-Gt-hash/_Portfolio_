@@ -2,6 +2,7 @@ export interface Project {
   name: string;
   description: string;
   url: string;
+  liveUrl?: string;
   language: string;
   stars?: number;
   forks?: number;
@@ -34,6 +35,7 @@ export interface PortfolioConfig {
     bio: string;
     mission: string;
     valueProposition: string;
+    location: string;
     socials: {
       github: string;
       linkedin: string;
@@ -47,6 +49,7 @@ export interface PortfolioConfig {
     url: string;
   };
   skills: SkillCategory[];
+  certifications: string[];
   timeline: TimelineItem[];
   projects: Project[];
 }
@@ -54,175 +57,244 @@ export interface PortfolioConfig {
 export const portfolioConfig: PortfolioConfig = {
   personal: {
     name: "Gaurav Thakur",
-    title: "AI Systems & Full-Stack Engineer",
-    tagline: "Architecting Intelligent Autonomy & High-Performance Cloud Interfaces",
-    bio: "I am an AI and Full-Stack Systems Engineer focusing on autonomous agent orchestration networks, custom workflow automations, RAG pipelines, and security-centric cloud applications.",
-    mission: "To bridge the gap between complex AI reasoning (multi-agent swarms, RAG pipelines) and production-grade full-stack engineering, creating systems that learn, automate, and scale securely.",
-    valueProposition: "A unique hybrid of an AI Engineer (orchestrating swarms, advanced semantic RAG search, and workflow automation) and a Security-Minded Full-Stack Developer (Next.js, Python, Serverless, AWS) with a track record of open-source contribution.",
+    title: "AI Systems, Full-Stack & Defensive Security Engineer",
+    tagline: "Architecting Intelligent Autonomy, Defensive Security & High-Performance Cloud Interfaces",
+    bio: "I am an AI Systems, Full-Stack, and Defensive Security Engineer based in Mohali, India, focusing on multi-agent orchestration frameworks (GT-OMNI), SOC defensive copilots (GT-CyberAI), RAG pipelines, and full-stack Next.js/Python platforms.",
+    mission: "To bridge the gap between structured AI reasoning (multi-agent swarms, 7-gate verification, RAG pipelines) and production-grade full-stack & DevSecOps engineering—creating systems that automate, verify, and scale securely.",
+    valueProposition: "A hybrid of an AI Systems Engineer (orchestrating 220-command workflows, deterministic routers, and semantic RAG search) and a Security-Minded Full-Stack & DevOps Engineer (Next.js 15, Python 3.12, AWS, Docker, OWASP auditing).",
+    location: "Mohali, Punjab, India",
     socials: {
       github: "https://github.com/Mr-Gt-hash",
-      linkedin: "https://www.linkedin.com/in/gaurav-thakur-94b8a3355/",
-      email: "email@example.com",
+      linkedin: "https://www.linkedin.com/in/heyiamgt",
+      email: "heyiamgt@protonmail.com",
     },
   },
   seo: {
-    title: "Gaurav Thakur | AI Systems & Full-Stack Engineer Portfolio",
-    description: "Personal portfolio website of Gaurav Thakur, featuring open-source projects in autonomous agent swarms, automated content pipelines, security dashboards, and serverless engineering.",
+    title: "Gaurav Thakur | AI Systems, Full-Stack & Defensive Security Portfolio",
+    description: "Portfolio of Gaurav Thakur (Mr-Gt-hash) — featuring GT-OMNI, GT-CyberAI, RecruitOS, PC Control Dashboard, AIOS, and open-source AI/DevSecOps systems.",
     keywords: [
       "Gaurav Thakur",
       "Mr-Gt-hash",
       "heyiamgt",
-      "AI Engineer",
+      "GT-OMNI",
+      "GT-CyberAI",
+      "AI Systems Engineer",
+      "Cyber Security Analyst",
       "Full-Stack Developer",
       "Next.js Portfolio",
-      "Autonomous Agents",
-      "ruflo",
+      "Multi-Agent Orchestration",
       "RAG",
       "TypeScript",
-      "Python developer",
-      "n8n automation",
-      "Serverless AWS"
+      "Python 3.12",
+      "DevSecOps",
+      "AWS"
     ],
-    url: "https://gaurav-thakur.vercel.app", // Placeholder
+    url: "https://gaurav-portfolio-hyiamgt.vercel.app",
   },
   skills: [
     {
-      title: "AI & Automation",
-      skills: ["Multi-Agent Orchestration", "ruflo Harness", "RAG Pipelines", "n8n Workflows", "OpenAI & Claude APIs", "Vector Indexing", "Prompt Engineering"]
+      title: "AI & Agent Orchestration",
+      skills: ["GT-OMNI Framework", "Multi-Agent Routing", "RAG Pipelines", "MCP Servers", "OpenAI & Claude APIs", "Vector Indexing", "Prompt Engineering"]
     },
     {
-      title: "Frontend",
-      skills: ["Next.js 15 (App Router)", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Vanilla CSS", "Responsive Design"]
+      title: "Cybersecurity & DevSecOps",
+      skills: ["OWASP Top 10 Auditing", "Threat Modeling", "SOC Triage & SIEM", "Burp Suite & Nessus", "Wireshark", "Incident Response", "Secret Hygiene"]
     },
     {
-      title: "Backend",
-      skills: ["Python", "FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "Serverless Framework"]
+      title: "Frontend & UI",
+      skills: ["Next.js 15 (App Router)", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Responsive Design"]
     },
     {
-      title: "Cloud & DevOps",
-      skills: ["AWS Lambda", "AWS S3", "Docker", "GitHub Actions (CI/CD)", "Vercel", "Shell Scripting", "Git"]
+      title: "Backend & Automation",
+      skills: ["Python 3.12", "FastAPI", "Flask", "Node.js", "Express.js", "n8n Workflows", "Win32 Automation"]
     },
     {
-      title: "Databases",
-      skills: ["PostgreSQL", "MongoDB", "Redis", "Pinecone Vector Database"]
+      title: "Cloud & Infrastructure",
+      skills: ["AWS (EC2, S3, IAM, VPC, Lambda)", "Docker", "Kubernetes", "Terraform (IaC)", "GitHub Actions (CI/CD)", "Vercel", "Linux"]
     },
     {
-      title: "Security & Tools",
-      skills: ["Threat Auditing", "Phishing Detection Logic", "Postman", "VS Code", "Claude Code", "Cursor"]
+      title: "Data & Compute",
+      skills: ["PostgreSQL", "Supabase", "MongoDB", "Redis", "Vector Databases", "Kaggle Dual-T4 FP16", "ONNX / NPU"]
     }
+  ],
+  certifications: [
+    "Certified Ethical Hacker (CEH) — EC-Council",
+    "AWS Certified Solutions Architect — Associate",
+    "CompTIA Security+ Certified Analyst",
+    "Junior Penetration Tester (eJPT) — eLearnSecurity"
   ],
   timeline: [
     {
       id: "exp-1",
       year: "2024 - Present",
-      title: "Senior AI & Full-Stack Engineer",
-      companyOrInstitution: "AI Solutions Lab / [Company Placeholder]",
-      location: "Remote / [City, Country]",
+      title: "AI Systems & Full-Stack Architect (Independent & Open-Source)",
+      companyOrInstitution: "GT-OMNI / AI & Security R&D",
+      location: "Mohali, India / Remote",
       description: [
-        "Architect and deploy stateful multi-agent execution swarms in TypeScript, enabling self-directed workflows and contextual memory.",
-        "Design real-time geopolitical situational dashboards inside Next.js using advanced vector-database search layers.",
-        "Optimized data parsing routines and integrated OAuth2.0 authentication hooks to establish secure enterprise endpoints."
+        "Engineered GT-OMNI AI Command System v1.0—a zero-dependency Python 3.12 orchestrator featuring 22 working modes, 220 structured commands, 7-gate verification, and adaptive CPU/CUDA/NPU execution.",
+        "Built GT-CyberAI, a GPU-ready defensive cybersecurity SOC copilot with RAG threat knowledge retrieval, phishing/log triage, and branded PDF security reporting.",
+        "Developed full-stack AI platforms including RecruitOS (Next.js 15, Prisma, Claude 3.5), AI Router Orchestrator, and zero-dependency Win32 PC Control MCP Dashboard."
       ],
       type: "work"
     },
     {
       id: "exp-2",
-      year: "2022 - 2024",
-      title: "Full-Stack Engineer & Automation Specialist",
-      companyOrInstitution: "AutomaTech Corp / [Company Placeholder]",
-      location: "[City, Country]",
+      year: "2022 - Present",
+      title: "Cyber Security Analyst & Full-Stack Developer",
+      companyOrInstitution: "Thinknext Technologies Private Limited",
+      location: "Mohali, Punjab, India",
       description: [
-        "Built fully automated Python content rendering pipelines integrating script generators, audio synthesizers, and auto-publishing protocols.",
-        "Deployed Serverless Lambda triggers on AWS to manage high-throughput image compilation and thumbnail generation tasks.",
-        "Integrated robust test suites and automated deployment schedules via GitHub Actions pipelines."
+        "Conduct penetration testing simulations, digital network architecture audits, and automated full-stack secure service deployments.",
+        "Uncovered input sanitization gaps and session bugs via black-box web security reviews, protecting client data registries.",
+        "Refactored legacy monolithic modules into Node.js, React, and MongoDB microservices, improving load performance by 25%, alongside real-time Linux log routing controls."
       ],
       type: "work"
     },
     {
       id: "exp-3",
       year: "2020 - 2022",
-      title: "Freelance Full-Stack Developer",
-      companyOrInstitution: "Independent Consulting",
+      title: "Freelance Cyber Security & DevOps Consultant",
+      companyOrInstitution: "Independent Contractor",
       location: "Remote",
       description: [
-        "Delivered dynamic frontend layouts and clean API frameworks for early-stage clients using React and Node.js.",
-        "Automated administrative databases and system migrations, decreasing manual query tasks by 40%."
+        "Delivered OWASP compliance assessments, remediation roadmaps, and secure AWS EC2 + GitHub Actions CI/CD pipelines for remote clients.",
+        "Built custom Python security and network configuration auditing scripts to verify headers and deployment hardening."
       ],
       type: "work"
     },
     {
       id: "edu-1",
-      year: "2018 - 2022",
-      title: "B.Tech / B.S. in Computer Science & Engineering",
-      companyOrInstitution: "[University Name / Placeholder]",
-      location: "[City, Country]",
+      year: "2020 - 2021",
+      title: "Diploma in Computer Science",
+      companyOrInstitution: "Technical Education Board",
+      location: "India",
       description: [
-        "Specialized in Artificial Intelligence, Software Architectures, and Cybersecurity.",
-        "Graduated with honors. Key projects included custom network traffic analysers and local threat detectors."
+        "Core focus on Algorithms, Data Structures, Operating Systems, and Computer Networking."
+      ],
+      type: "education"
+    },
+    {
+      id: "edu-2",
+      year: "2016 - 2019",
+      title: "Bachelor of Commerce (B.Com)",
+      companyOrInstitution: "Himachal Pradesh University (HPU)",
+      location: "Shimla, India",
+      description: [
+        "Focused on Business Operations, Financial Accounting, and Systems Analytics."
       ],
       type: "education"
     }
   ],
   projects: [
     {
-      name: "ruflo",
-      description: "🌊 The leading agent meta-harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, and dynamic tool bindings.",
-      url: "https://github.com/Mr-Gt-hash/ruflo",
-      language: "TypeScript",
-      stars: 1,
-      forks: 0,
-      isFork: true,
-      forkedFrom: "ruvnet/ruflo",
-      featured: true,
-      category: "AI & Automation"
-    },
-    {
-      name: "youtube-automation",
-      description: "🎬 Fully automated YouTube content pipeline — trend research, AI scripts, synthetic voiceover assembly, thumbnail creation, video rendering, and auto-upload.",
-      url: "https://github.com/Mr-Gt-hash/youtube-automation",
+      name: "GT-OMNI",
+      description: "Zero-dependency Python 3.12 AI command orchestrator with 22 specialized modes, 220 commands, deterministic conflict resolution, 7-gate verification, and adaptive CPU/CUDA/NPU execution.",
+      url: "https://github.com/Mr-Gt-hash/GT-OMNI",
       language: "Python",
-      stars: 1,
-      forks: 1,
       isFork: false,
       featured: true,
       category: "AI & Automation"
     },
     {
-      name: "worldmonitor",
-      description: "Real-time global intelligence dashboard — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.",
-      url: "https://github.com/Mr-Gt-hash/worldmonitor",
-      language: "TypeScript",
-      stars: 1,
-      forks: 0,
-      isFork: true,
-      forkedFrom: "koala73/worldmonitor",
-      featured: true,
-      category: "Full-Stack"
-    },
-    {
-      name: "PhishGuardAI",
-      description: "🛡️ Cybersecurity threat shield targeting phishing emails and fake web interfaces. Machine learning engine detects structures designed to trick users into revealing credentials.",
-      url: "https://github.com/Mr-Gt-hash/PhishGuardAI",
-      language: "JavaScript",
-      stars: 15,
-      forks: 46,
-      isFork: true,
-      forkedFrom: "itsrcx/PhishGuardAI",
+      name: "GT-CyberAI",
+      description: "Modular, GPU-ready defensive cybersecurity SOC copilot with RAG threat knowledge retrieval, offline phishing analyzer, defensive log triage, and branded PDF security reporting.",
+      url: "https://github.com/Mr-Gt-hash/GT-CyberAI",
+      language: "Python",
+      isFork: false,
       featured: true,
       category: "Security & Misc"
     },
     {
-      name: "ai-pdf-assistant",
-      description: "📄 An AI assistant designed to parse, analyze, summarize, and conduct conversational query chats with large PDF documents in real-time using advanced RAG setups.",
-      url: "https://github.com/Mr-Gt-hash/ai-pdf-assistant",
+      name: "RecruitOS",
+      description: "AI-powered talent screening and resume intelligence platform built on Next.js 15, Prisma, Clerk, and Claude 3.5.",
+      url: "https://github.com/Mr-Gt-hash/RecruitOS",
+      liveUrl: "https://recruit-os-psi.vercel.app/",
+      language: "TypeScript",
+      isFork: false,
+      featured: true,
+      category: "Full-Stack"
+    },
+    {
+      name: "Pc-control",
+      description: "Zero-dependency Python + Win32 web cockpit and MCP stdio server to monitor and control a Windows PC (screen, mouse, keyboard, services, files, terminal, and mobile QR).",
+      url: "https://github.com/Mr-Gt-hash/Pc-control",
       language: "Python",
+      isFork: false,
+      featured: true,
+      category: "Infrastructure & Tools"
+    },
+    {
+      name: "ai-router-orchestrator",
+      description: "Interactive multi-agent architecture featuring a deterministic JSON-based AI Router and asynchronous Agent Orchestrator engineered for token cost efficiency and telemetry.",
+      url: "https://github.com/Mr-Gt-hash/ai-router-orchestrator",
+      language: "JavaScript",
       isFork: false,
       featured: true,
       category: "AI & Automation"
     },
     {
+      name: "AIOS",
+      description: "Artificial Intelligence Operating System automating end-to-end business workflows via n8n, FastAPI core, Supabase vector storage, and OmniRouter.",
+      url: "https://github.com/Mr-Gt-hash/AIOS",
+      language: "Python",
+      isFork: false,
+      featured: false,
+      category: "AI & Automation"
+    },
+    {
+      name: "ai-pdf-assistant",
+      description: "Ground-up RAG assistant processing PDFs for Q&A, table extraction, and semantic search—built from scratch without heavy orchestration frameworks.",
+      url: "https://github.com/Mr-Gt-hash/ai-pdf-assistant",
+      language: "Python",
+      isFork: false,
+      featured: false,
+      category: "AI & Automation"
+    },
+    {
+      name: "gaurav-thakur-portfolio",
+      description: "Dark-mode portfolio and printable CV for cybersecurity analysis and DevSecOps engineering.",
+      url: "https://github.com/Mr-Gt-hash/gaurav-thakur-portfolio",
+      liveUrl: "https://mr-gt-hash.github.io/gaurav-thakur-portfolio/",
+      language: "HTML",
+      isFork: false,
+      featured: false,
+      category: "Full-Stack"
+    },
+    {
+      name: "worldmonitor",
+      description: "Real-time global intelligence dashboard — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking.",
+      url: "https://github.com/Mr-Gt-hash/worldmonitor",
+      language: "TypeScript",
+      stars: 1,
+      isFork: true,
+      forkedFrom: "koala73/worldmonitor",
+      featured: false,
+      category: "Full-Stack"
+    },
+    {
+      name: "ruflo",
+      description: "Agent meta-harness for deploying multi-player swarms, autonomous workflows, adaptive memory, and RAG tool bindings.",
+      url: "https://github.com/Mr-Gt-hash/ruflo",
+      language: "TypeScript",
+      stars: 1,
+      isFork: true,
+      forkedFrom: "ruvnet/ruflo",
+      featured: false,
+      category: "AI & Automation"
+    },
+    {
+      name: "youtube-automation",
+      description: "Automated YouTube content pipeline — trend research, AI scripts, voiceover assembly, thumbnails, and video rendering.",
+      url: "https://github.com/Mr-Gt-hash/youtube-automation",
+      language: "Python",
+      stars: 1,
+      isFork: false,
+      featured: false,
+      category: "AI & Automation"
+    },
+    {
       name: "file_organizer",
-      description: "📁 Automated local system script built to clean, sort, and organize folders and documents into structured subdirectories based on extension rules and file types.",
+      description: "Production-ready Python CLI tool organizing local directories by file extension with clean architecture, type hints, and unit tests.",
       url: "https://github.com/Mr-Gt-hash/file_organizer",
       language: "Python",
       isFork: false,
@@ -231,118 +303,12 @@ export const portfolioConfig: PortfolioConfig = {
     },
     {
       name: "devops-overview",
-      description: "🚀 Detailed dashboard and resource summary overview compiling industry-standard DevOps strategies, Docker configurations, and continuous delivery rules.",
+      description: "Single-page DevOps engineering playbook covering CI/CD, IaC, containers, Kubernetes, observability, and DevSecOps.",
       url: "https://github.com/Mr-Gt-hash/devops-overview",
       language: "HTML",
       isFork: false,
       featured: false,
       category: "Infrastructure & Tools"
-    },
-    {
-      name: "portfolio",
-      description: "💻 Initial static implementation of developer landing portfolio web templates utilizing plain CSS and vanilla scripting.",
-      url: "https://github.com/Mr-Gt-hash/portfolio",
-      language: "HTML",
-      isFork: false,
-      featured: false,
-      category: "Full-Stack"
-    },
-    {
-      name: "YT-AUTOMATE",
-      description: "🤖 Automated console application compiling script content and handling synthetic audio transitions for faceless media creation.",
-      url: "https://github.com/Mr-Gt-hash/YT-AUTOMATE",
-      language: "Python",
-      isFork: false,
-      featured: false,
-      category: "AI & Automation"
-    },
-    {
-      name: "awesome-n8n-templates",
-      description: "⚡ Curated gallery containing over 280 free, production-ready n8n flow templates automating operations across Slack, WhatsApp, Drive, OpenAI, and Notion.",
-      url: "https://github.com/Mr-Gt-hash/awesome-n8n-templates",
-      language: "Other",
-      isFork: true,
-      forkedFrom: "enescingoz/awesome-n8n-templates",
-      featured: false,
-      category: "AI & Automation"
-    },
-    {
-      name: "everything-claude-code",
-      description: "⚙️ Optimization notes and custom harnesses boosting coding agent workflows across Claude Code, Codex, Opencode, and Cursor setups.",
-      url: "https://github.com/Mr-Gt-hash/everything-claude-code",
-      language: "JavaScript",
-      isFork: true,
-      forkedFrom: "affaan-m/ECC",
-      featured: false,
-      category: "Infrastructure & Tools"
-    },
-    {
-      name: "awesome-algorithms",
-      description: "🧠 A comprehensive list of references, practice materials, and platforms to master algorithmic problems and structures.",
-      url: "https://github.com/Mr-Gt-hash/awesome-algorithms",
-      language: "Other",
-      isFork: true,
-      forkedFrom: "tayllan/awesome-algorithms",
-      featured: false,
-      category: "Security & Misc"
-    },
-    {
-      name: "every-programmer-should-know",
-      description: "📖 A collection of technical principles, memory limits, network protocols, and architectural facts every software engineer should memorize.",
-      url: "https://github.com/Mr-Gt-hash/every-programmer-should-know",
-      language: "Other",
-      isFork: true,
-      forkedFrom: "mtdvio/every-programmer-should-know",
-      featured: false,
-      category: "Infrastructure & Tools"
-    },
-    {
-      name: "url-shortner-factory",
-      description: "🔗 A serverless dashboard generating micro redirects and alias links. Forked and optimized with clean utility styles.",
-      url: "https://github.com/Mr-Gt-hash/url-shortner-factory",
-      language: "CSS",
-      isFork: true,
-      forkedFrom: "itsrcx/url-shortner-factory",
-      featured: false,
-      category: "Full-Stack"
-    },
-    {
-      name: "serverless-tumbnail-generator",
-      description: "⚡ AWS Lambda serverless function triggered by S3 file uploads to dynamically compress images and render scale thumbnails.",
-      url: "https://github.com/Mr-Gt-hash/serverless-tumbnail-generator",
-      language: "Shell",
-      isFork: true,
-      forkedFrom: "straw-hat0/serverless-tumbnail-generator",
-      featured: false,
-      category: "Infrastructure & Tools"
-    },
-    {
-      name: "first-repo",
-      description: "🌱 Simple static sandbox template - first repo test page.",
-      url: "https://github.com/Mr-Gt-hash/first-repo",
-      language: "HTML",
-      isFork: false,
-      featured: false,
-      category: "Security & Misc"
-    },
-    {
-      name: "wtfjs",
-      description: "🤪 A list of funny and tricky JavaScript examples, highlighting browser engine inconsistencies and logic quirks.",
-      url: "https://github.com/Mr-Gt-hash/wtfjs",
-      language: "JavaScript",
-      isFork: true,
-      forkedFrom: "denysdovhan/wtfjs",
-      featured: false,
-      category: "Security & Misc"
-    },
-    {
-      name: "_unknown_",
-      description: "📦 Sandbox project repository detailing initial package setups and system testing components.",
-      url: "https://github.com/Mr-Gt-hash/_unknown_",
-      language: "Other",
-      isFork: false,
-      featured: false,
-      category: "Security & Misc"
     }
   ]
 };

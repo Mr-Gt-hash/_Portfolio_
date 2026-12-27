@@ -139,15 +139,28 @@ export default function Projects() {
               {/* Footer */}
               <div className="flex items-center justify-between pt-4 border-t border-[var(--border-light)]">
                 <span className="text-[9px] font-bold text-secondary tracking-widest uppercase">{project.category}</span>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider letter-jump-link"
-                >
-                  {splitLetters("code")}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex items-center gap-4">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    >
+                      live
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider letter-jump-link"
+                  >
+                    {splitLetters("code")}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </motion.div>
           ))}

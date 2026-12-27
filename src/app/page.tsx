@@ -67,7 +67,7 @@ export default function Home() {
           </h1>
 
           <p className="font-romie text-xl sm:text-2xl text-slate-600 max-w-2xl leading-relaxed mb-8">
-            I’m Gaurav, AI Systems &amp; Full-Stack Engineer. I craft intelligent multi-agent swarms, RAG document systems, and responsive web interfaces that automate workflows and mitigate threats.
+            {portfolioConfig.personal.bio}
           </p>
 
           <div className="flex items-center gap-6">
@@ -96,9 +96,9 @@ export default function Home() {
               <Sparkles className="h-4 w-4 text-primary animate-pulse" />
             </div>
             <div className="space-y-2 my-8 font-mono text-[11px] opacity-75">
-              <p className="text-primary">&gt; init agent_network</p>
-              <p>&gt; loading memories... OK</p>
-              <p>&gt; deploying swarms</p>
+              <p className="text-primary">&gt; init gt_omni</p>
+              <p>&gt; 22 modes • 220 cmds... OK</p>
+              <p>&gt; cyber_ai &amp; rag... READY</p>
               <p className="text-secondary">&gt; system active</p>
             </div>
             <div className="flex justify-between items-center text-xs border-t border-[var(--border-light)] pt-4">
@@ -155,7 +155,9 @@ export default function Home() {
               Selected Projects
             </h2>
           </div>
-          <span className="font-romie text-lg text-slate-500">01 / 05</span>
+          <span className="font-romie text-lg text-slate-500">
+            01 / {String(featuredProjects.length).padStart(2, "0")}
+          </span>
         </div>
 
         {/* Vertical list of projects with clean dividers */}
@@ -177,29 +179,42 @@ export default function Home() {
                 <p className="text-xs text-slate-600 leading-relaxed mb-6 max-w-sm">
                   {proj.description}
                 </p>
-                <a
-                  href={proj.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider letter-jump-link"
-                >
-                  {splitLetters("view code")}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <div className="flex flex-wrap items-center gap-5">
+                  <a
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider letter-jump-link"
+                  >
+                    {splitLetters("view code")}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    >
+                      live demo
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Offset Visual Element (Simulation of overlapping case study images) */}
               <div className="lg:col-span-7 flex justify-end gap-4">
                 <div className="w-56 h-40 bg-[#0a0f1d]/5 border border-[var(--border-light)] rounded-xl flex items-center justify-center p-4 relative overflow-hidden group-hover:border-primary/20 transition-colors duration-300 shadow-sm">
                   <div className="text-center font-mono text-[10px] text-slate-500">
-                    <p className="font-bold text-white mb-2">{proj.name} snapshot</p>
+                    <p className="font-bold text-[var(--foreground)] mb-2">{proj.name}</p>
                     <p>lang: {proj.language}</p>
                   </div>
                 </div>
                 <div className="w-56 h-40 bg-[#0a0f1d]/5 border border-[var(--border-light)] rounded-xl flex items-center justify-center p-4 relative overflow-hidden hidden sm:flex group-hover:border-secondary/20 transition-colors duration-300 shadow-sm mt-8">
                   <div className="text-center font-mono text-[10px] text-slate-500">
-                    <p className="font-bold text-white mb-2">active node</p>
-                    <p>stars: {proj.stars || 1}</p>
+                    <p className="font-bold text-[var(--foreground)] mb-2">category</p>
+                    <p>{proj.category}</p>
                   </div>
                 </div>
               </div>

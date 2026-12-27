@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { portfolioConfig } from "@/config/portfolio";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 
 export default function Navbar() {
@@ -66,7 +67,7 @@ export default function Navbar() {
         {/* Socials & Print/Resume */}
         <div className="hidden lg:flex items-center gap-6">
           <a
-            href="https://github.com/Mr-Gt-hash"
+            href={portfolioConfig.personal.socials.github}
             target="_blank"
             rel="noopener noreferrer"
             className="opacity-70 hover:opacity-100 transition-opacity"
@@ -75,7 +76,7 @@ export default function Navbar() {
             <GithubIcon className="h-4 w-4" />
           </a>
           <a
-            href="https://www.linkedin.com/in/gaurav-thakur-94b8a3355/"
+            href={portfolioConfig.personal.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="opacity-70 hover:opacity-100 transition-opacity"
