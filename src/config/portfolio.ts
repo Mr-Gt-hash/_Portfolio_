@@ -89,7 +89,7 @@ export const portfolioConfig: PortfolioConfig = {
       "DevSecOps",
       "AWS"
     ],
-    url: "https://gaurav-portfolio-hyiamgt.vercel.app",
+    url: "https://gaurav-portfolio-liart-three.vercel.app",
   },
   skills: [
     {
